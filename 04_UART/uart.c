@@ -38,3 +38,9 @@ void uart_send_number(uint16_t num) {
     }
     while(i > 0) uart_send_byte(buf[--i]);
 }
+
+void uart_send_hex(uint8_t val) {
+    const char hex[] = "0123456789ABCDEF";
+    uart_send_byte(hex[val >> 4]);
+    uart_send_byte(hex[val & 0x0F]);
+}

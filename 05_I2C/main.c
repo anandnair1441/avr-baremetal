@@ -7,6 +7,7 @@
 
 int main(void){
     i2c_init();
+    uart_init();
     
     for(uint8_t address = 0; address <= 0x7F; address++){
         i2c_start();
@@ -16,10 +17,12 @@ int main(void){
             continue;
         }
 
-        i2c_write(address<<1|0);
+        uint8_t status =  i2c_write(address<<1|0);
 
-        if((TWSR & 0xF8) == 0x18){
-            uart_send_byte(address);
+        if(status == 0x18){
+            uart_send_string("0x");
+            uart_send_hex(address);
+            uart_send_string("\r\n");
         }
 
         i2c_stop();
