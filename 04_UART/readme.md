@@ -122,8 +122,6 @@ Reading UDR0 automatically clears RXC0 - hardware managed, no manual flag cleari
 
 **Register-level peripheral configuration** - no library abstractions, direct hardware access through memory-mapped registers.
 
-**Datasheet navigation** - every register and bit value sourced from ATmega328P DS40002061B chapter 20, not from tutorials or examples.
-
 **Polling-based communication** - UDRE0 and RXC0 flags polled before every transfer, ensuring no data corruption from buffer overflow.
 
 **Hardware frame formatting** - USART configured for industry-standard 8N1 asynchronous serial communication.
