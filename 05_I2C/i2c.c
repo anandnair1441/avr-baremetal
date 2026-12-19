@@ -21,4 +21,5 @@ uint8_t i2c_write(uint8_t data){
 
 void i2c_stop(){
     TWCR =(1<<TWINT)|(1<<TWEN)|(1<<TWSTO);
+    while (TWCR & (1<<TWSTO)){} 
 }
